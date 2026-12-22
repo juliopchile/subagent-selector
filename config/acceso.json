@@ -1,0 +1,33 @@
+{
+  "arneses": {
+    "claudeAgent": {"nombre": "Claude", "opcion": "effort", "cobro": "cuota"},
+    "antigravity": {"nombre": "Antigravity", "opcion": "thought_level", "cobro": "cuota"},
+    "codex": {"nombre": "Codex", "opcion": "reasoningEffort", "cobro": "cuota"},
+    "opencode": {"nombre": "OpenCode", "opcion": "variant", "cobro": "gratis"}
+  },
+  "modelos": [
+    {"arnes": "claudeAgent", "modelo": "claude-opus-5-6", "openrouter": "anthropic/claude-opus-5.6", "models_dev": "anthropic/claude-opus-5-6", "esfuerzos": ["low", "medium", "high", "xhigh", "max"], "datos": "según tu cuenta"},
+    {"arnes": "claudeAgent", "modelo": "claude-sonnet-5-6", "openrouter": "anthropic/claude-sonnet-5.6", "models_dev": "anthropic/claude-sonnet-5-6", "esfuerzos": ["low", "medium", "high", "xhigh", "max"], "datos": "según tu cuenta"},
+    {"arnes": "claudeAgent", "modelo": "claude-haiku-5-5", "openrouter": "anthropic/claude-haiku-5.5", "models_dev": "anthropic/claude-haiku-5-5", "esfuerzos": ["low", "medium", "high", "xhigh", "max"], "datos": "según tu cuenta"},
+    {"arnes": "antigravity", "modelo": "gemini-helium", "openrouter": "google/gemini-helium", "models_dev": "google/gemini-helium", "esfuerzos": ["low", "medium", "high", "xhigh"], "datos": "según tu cuenta", "nota": "segunda cuenta en `antigravity_2`"},
+    {"arnes": "antigravity", "modelo": "gemini-4-hydrogen", "openrouter": "google/gemini-4-hydrogen", "models_dev": "google/gemini-4-hydrogen", "esfuerzos": ["low", "medium", "high", "xhigh"], "datos": "según tu cuenta", "nota": "segunda cuenta en `antigravity_2`"},
+    {"arnes": "codex", "modelo": "gpt-6-luna", "openrouter": "openai/gpt-6-luna", "models_dev": "openai/gpt-6-luna", "esfuerzos": ["low", "medium", "high", "xhigh", "max"], "datos": "según tu cuenta"},
+    {"arnes": "opencode", "modelo": "opencode/deepseek-v4.1-flash-free", "openrouter": "deepseek/deepseek-v4.1-flash-1214", "models_dev": "opencode/deepseek-v4.1-flash-free", "esfuerzos": ["low", "high", "max"], "datos": "no entrena", "nota": "el mejor gratuito en el uso propio"},
+    {"arnes": "opencode", "modelo": "opencode/muse-ember-1.1-free", "openrouter": "meta/muse-ember-1.1", "models_dev": "opencode/muse-ember-1.1-free", "esfuerzos": ["low", "medium", "high", "xhigh", "max"], "datos": "no entrena, retiene 30 días"},
+    {"arnes": "opencode", "modelo": "openrouter/z-ai/glm-5.3:free", "openrouter": "z-ai/glm-5.3:free", "models_dev": "openrouter/z-ai/glm-5.3:free", "esfuerzos": ["low", "high", "max"], "datos": "según el proveedor", "cuidado": true, "nota": "límite diario de OpenRouter"},
+    {"arnes": "opencode", "modelo": "opencode/hy4-flash-free", "openrouter": "tencent/hy4-flash", "models_dev": "opencode/hy4-flash-free", "esfuerzos": ["high"], "datos": "no entrena"},
+    {"arnes": "opencode", "modelo": "opencode/mimo-v2.6-flash-free", "openrouter": "xiaomi/mimo-v2.6-flash", "models_dev": "opencode/mimo-v2.6-flash-free", "esfuerzos": [], "datos": "no entrena", "por_uso": ["mecanica"], "nota": "sirvió para refactorizar"},
+    {"arnes": "opencode", "modelo": "opencode/nemotron-3.5-super-vl-free", "openrouter": "nvidia/nemotron-3.5-super-vl", "models_dev": "opencode/nemotron-3.5-super-vl-free", "esfuerzos": ["low", "medium", "high", "xhigh"], "datos": "puede entrenar", "cuidado": true, "por_uso": ["visual"], "nota": "sirvió para revisar capturas"},
+    {"arnes": "opencode", "modelo": "opencode/flint-v1.1-free", "openrouter": "recursive/flint-v1.1:free", "models_dev": "opencode/flint-v1.1-free", "esfuerzos": [], "datos": "puede entrenar", "cuidado": true}
+  ],
+  "excluidos": {
+    "claude-opus-5-5": "mismo precio que la 5.6 y peor nota",
+    "claude-sonnet-5-5": "mismo precio que la 5.6 y peor nota",
+    "openai/* en OpenCode": "T3 Code los lista, pero falta confirmar que la cuenta los pueda usar: en Codex solo aparece GPT-6 Luna",
+    "openrouter/* sin :free": "se pagan por token",
+    "opencode/big-pickle, opencode/iceman-free": "modelos anónimos: sin notas y con datos retenidos",
+    "opencode/nemotron-3.5-lightning-free": "sin notas y puede entrenar con los datos",
+    "opencode/subq-savant-1.4-free": "sin notas: solo está medida la 1.5",
+    "GitHub Copilot auto": "elige el modelo por su cuenta: no se puede calificar"
+  }
+}

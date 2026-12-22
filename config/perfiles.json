@@ -1,0 +1,12 @@
+{
+  "indice_version": "5.1",
+  "perfiles": [
+    {"id": "mecanica", "nombre": "Mecánica", "para": "renombrar, mover, formatear, extraer datos, cambios repetidos", "nota": "codigo", "minimo": 25, "orden": "economia", "esfuerzo": "low"},
+    {"id": "exploracion", "nombre": "Exploración", "para": "buscar en el repo, leer mucho y resumir, investigar en la web", "nota": "general", "minimo": 35, "orden": "economia", "esfuerzo": "medium"},
+    {"id": "implementacion", "nombre": "Implementación acotada", "para": "una fase con encargo claro, tests, refactorización, documentación", "nota": "codigo", "minimo": 45, "orden": "economia", "esfuerzo": "high"},
+    {"id": "compleja", "nombre": "Implementación difícil", "para": "depurar sin causa conocida, cambios que cruzan módulos, trabajo autónomo largo", "nota": "codigo", "minimo": 55, "orden": "economia", "esfuerzo": "high"},
+    {"id": "diseno", "nombre": "Diseño", "para": "arquitectura, planes, decisiones abiertas", "nota": "general", "minimo": 55, "orden": "calidad", "esfuerzo": "high"},
+    {"id": "revision", "nombre": "Revisión", "para": "revisar un diff o un plan ajeno, auditoría", "nota": "codigo", "minimo": 50, "orden": "economia", "esfuerzo": "high"},
+    {"id": "visual", "nombre": "Visual", "para": "revisar capturas, diseño web, documentos con imágenes", "nota": "general", "minimo": 35, "orden": "economia", "esfuerzo": "medium", "requiere": "image"}
+  ]
+}
