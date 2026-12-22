@@ -10,7 +10,7 @@
 | Candidato | Cuándo |
 |---|---|
 | Probar la llave de Artificial Analysis | Al crearla: la unión por nombre está probada con la respuesta de ejemplo de sus docs, no con la real |
-| Instalarlas en los demás proyectos | El hub de nichonet ya las enlaza y el selector se probó ahí; faltan sus otros repos, que aún copian la versión anterior del orquestador |
+| Enlazarlas en nichonet-front | Cuando cierre su plan en curso: es el único repo de nichonet que aún copia la versión anterior del orquestador |
 | Nota por nivel de esfuerzo | Si se paga Artificial Analysis Pro, el único nivel que la publica para agentes de código |
 | Registro de resultados propios | Cuando haya unas decenas de tareas por perfil |
 | Evaluación con tareas propias | Si las notas externas y el uso real se contradicen |
