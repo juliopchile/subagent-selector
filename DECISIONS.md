@@ -6,6 +6,8 @@
 
 **Subir solo si falla.** Se parte por lo más barato que alcanza y se escala tras un reintento, para reservar la cuota de Claude. «Diseño» es la excepción y ordena por nota, porque un error ahí se paga en todas las fases siguientes.
 
+**Lo que se paga por API pide permiso.** Los modelos de OpenAI por OpenCode cuestan dinero en cada uso y el usuario casi nunca los usa. Van en su propia columna, fuera de las alternativas, y el orquestador solo los propone.
+
 **El precio de API representa el gasto de cuota.** Las suscripciones no publican cuánto consume cada modelo de forma comparable. El precio de salida ordena bien dentro de un proveedor y es solo una aproximación entre proveedores. Con la llave de Artificial Analysis lo reemplaza el costo por tarea, si lo tienen todos los modelos de cuota.
 
 **Las notas llegan por OpenRouter.** Su catálogo público republica los índices de Artificial Analysis sin llave e incluye el Coding Agent Index, que la API gratuita de Artificial Analysis no da.

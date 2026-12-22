@@ -18,12 +18,16 @@
     {"arnes": "opencode", "modelo": "opencode/hy4-flash-free", "openrouter": "tencent/hy4-flash", "models_dev": "opencode/hy4-flash-free", "esfuerzos": ["high"], "datos": "no entrena"},
     {"arnes": "opencode", "modelo": "opencode/mimo-v2.6-flash-free", "openrouter": "xiaomi/mimo-v2.6-flash", "models_dev": "opencode/mimo-v2.6-flash-free", "esfuerzos": [], "datos": "no entrena", "por_uso": ["mecanica"], "nota": "sirvió para refactorizar"},
     {"arnes": "opencode", "modelo": "opencode/nemotron-3.5-super-vl-free", "openrouter": "nvidia/nemotron-3.5-super-vl", "models_dev": "opencode/nemotron-3.5-super-vl-free", "esfuerzos": ["low", "medium", "high", "xhigh"], "datos": "puede entrenar", "cuidado": true, "por_uso": ["visual"], "nota": "sirvió para revisar capturas"},
-    {"arnes": "opencode", "modelo": "opencode/flint-v1.1-free", "openrouter": "recursive/flint-v1.1:free", "models_dev": "opencode/flint-v1.1-free", "esfuerzos": [], "datos": "puede entrenar", "cuidado": true}
+    {"arnes": "opencode", "modelo": "opencode/flint-v1.1-free", "openrouter": "recursive/flint-v1.1:free", "models_dev": "opencode/flint-v1.1-free", "esfuerzos": [], "datos": "puede entrenar", "cuidado": true},
+    {"arnes": "opencode", "modelo": "openai/gpt-6.3-astra", "openrouter": "openai/gpt-6.3-astra", "models_dev": "openai/gpt-6.3-astra", "cobro": "api", "esfuerzos": ["low", "medium", "high", "xhigh", "max"], "datos": "según tu cuenta"},
+    {"arnes": "opencode", "modelo": "openai/gpt-6.2-sol", "openrouter": "openai/gpt-6.2-sol", "models_dev": "openai/gpt-6.2-sol", "cobro": "api", "esfuerzos": ["low", "medium", "high", "xhigh", "max"], "datos": "según tu cuenta"},
+    {"arnes": "opencode", "modelo": "openai/gpt-6.1-terra", "openrouter": "openai/gpt-6.1-terra", "models_dev": "openai/gpt-6.1-terra", "cobro": "api", "esfuerzos": ["low", "medium", "high", "xhigh", "max"], "datos": "según tu cuenta"},
+    {"arnes": "opencode", "modelo": "openai/gpt-6-luna", "openrouter": "openai/gpt-6-luna", "models_dev": "openai/gpt-6-luna", "cobro": "api", "esfuerzos": ["low", "medium", "high", "xhigh", "max"], "datos": "según tu cuenta", "nota": "en `codex` va por cuota: prefiere ese"}
   ],
   "excluidos": {
     "claude-opus-5-5": "mismo precio que la 5.6 y peor nota",
     "claude-sonnet-5-5": "mismo precio que la 5.6 y peor nota",
-    "openai/* en OpenCode": "T3 Code los lista, pero falta confirmar que la cuenta los pueda usar: en Codex solo aparece GPT-6 Luna",
+    "openai/*-flex en OpenCode": "se pagan por token y el usuario solo considera Luna, Terra, Sol y Astra",
     "openrouter/* sin :free": "se pagan por token",
     "opencode/big-pickle, opencode/iceman-free": "modelos anónimos: sin notas y con datos retenidos",
     "opencode/nemotron-3.5-lightning-free": "sin notas y puede entrenar con los datos",

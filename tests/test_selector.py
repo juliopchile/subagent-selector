@@ -8,8 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import selector
 
 
-def ficha(modelo, codigo, precio=10, gratis=False, **otros):
-    return {"modelo": modelo, "notas": {"codigo": codigo, "general": None}, "precio": precio, "gratis": gratis,
+def ficha(modelo, codigo, precio=10, cobro="cuota", **otros):
+    return {"modelo": modelo, "notas": {"codigo": codigo, "general": None}, "precio": precio, "cobro": cobro,
             "por_tarea": None, "entrada": ["text"], **otros}
 
 
@@ -17,18 +17,25 @@ def perfil(**otros):
     return {"id": "p", "nota": "codigo", "minimo": 45, "orden": "economia", **otros}
 
 
-def nombres(elegidas):
-    return [f["modelo"] for f in elegidas]
+def nombres(elegidas, grupo=0):
+    """Los de las opciones (0) o los de API (1)."""
+    return [f["modelo"] for f in elegidas[grupo]]
 
 
 class Elegir(unittest.TestCase):
     def test_economia_pone_lo_gratis_primero_y_a_igual_costo_la_mejor_nota(self):
-        todas = [ficha("caro", 60, 20), ficha("barato", 50, 5), ficha("gratis", 46, gratis=True), ficha("igual", 55, 5)]
+        todas = [ficha("caro", 60, 20), ficha("barato", 50, 5), ficha("gratis", 46, cobro="gratis"), ficha("igual", 55, 5)]
         self.assertEqual(nombres(selector.elegir(perfil(), todas)), ["gratis", "igual", "barato", "caro"])
 
     def test_calidad_ordena_por_nota(self):
         todas = [ficha("barato", 50, 5), ficha("caro", 60, 20)]
         self.assertEqual(nombres(selector.elegir(perfil(orden="calidad"), todas)), ["caro", "barato"])
+
+    def test_lo_que_se_paga_por_api_va_aparte_aunque_sea_mejor_o_mas_barato(self):
+        todas = [ficha("cuota", 50, 5), ficha("api", 90, 1, cobro="api"), ficha("api floja", 10, 1, cobro="api")]
+        for orden in ("economia", "calidad"):
+            elegidas = selector.elegir(perfil(orden=orden), todas)
+            self.assertEqual((nombres(elegidas), nombres(elegidas, 1)), (["cuota"], ["api"]))
 
     def test_bajo_el_minimo_o_sin_nota_queda_fuera_salvo_por_uso(self):
         todas = [ficha("justo", 45), ficha("bajo", 44), ficha("sin nota", None), ficha("probado", None, por_uso=["p"])]

@@ -18,7 +18,7 @@ config/ (tus modelos y tus perfiles) ──────┘
 ## Cómo elige
 
 1. Cada perfil de tarea pide una nota mínima, de código o general.
-2. Entre los modelos que la alcanzan va primero lo gratis y después lo que menos cuota gasta. Solo «Diseño» ordena por nota.
+2. Entre los modelos que la alcanzan va primero lo gratis y después lo que menos cuota gasta. Solo «Diseño» ordena por nota. Lo que se paga por API va aparte y pide permiso.
 3. Un modelo sin nota entra a un perfil únicamente si ya sirvió en el uso propio (`por_uso`).
 
 ## Actualizar

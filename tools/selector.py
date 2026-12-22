@@ -110,7 +110,7 @@ def fichas(acceso: dict, openrouter: list[dict], models_dev: dict, aa: list[dict
         arnes = acceso["arneses"][modelo["arnes"]]
         resultado.append({
             **modelo,
-            "gratis": arnes["cobro"] == "gratis",
+            "cobro": modelo.get("cobro", arnes["cobro"]),
             "notas": {k: indices.get(campo) for k, campo in NOTAS.items()},
             "precio": ficha["cost"]["output"],
             "contexto": ficha["limit"]["context"],
@@ -125,17 +125,17 @@ def fichas(acceso: dict, openrouter: list[dict], models_dev: dict, aa: list[dict
 # --- Selección --------------------------------------------------------------
 
 def costo(ficha: dict, por_tarea: bool) -> float:
-    """Lo que gasta de la cuota: 0 si es gratis; si no, el costo por tarea o el precio de salida."""
-    if ficha["gratis"]:
+    """0 si es gratis; si no, el costo por tarea o el precio de salida."""
+    if ficha["cobro"] == "gratis":
         return 0
     return ficha["por_tarea"] if por_tarea else ficha["precio"]
 
 
-def elegir(perfil: dict, todas: list[dict]) -> list[dict]:
-    """Los modelos que alcanzan el mínimo, en orden, y después los que solo avala el uso propio."""
+def elegir(perfil: dict, todas: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Las opciones en orden, con las que solo avala el uso propio al final, y aparte las que se pagan por API."""
     nota = perfil["nota"]
-    # El costo por tarea solo sirve para ordenar si lo tienen todos los de cuota: no se mezcla con precios.
-    por_tarea = all(f["por_tarea"] is not None for f in todas if not f["gratis"])
+    # El costo por tarea solo sirve para ordenar si lo tienen todos los que cuestan: no se mezcla con precios.
+    por_tarea = all(f["por_tarea"] is not None for f in todas if f["cobro"] != "gratis")
     aptas = [f for f in todas if perfil.get("requiere", "text") in f["entrada"]]
     miden = [f for f in aptas if f["notas"][nota] is not None and f["notas"][nota] >= perfil["minimo"]]
     if perfil["orden"] == "calidad":
@@ -143,7 +143,8 @@ def elegir(perfil: dict, todas: list[dict]) -> list[dict]:
     else:
         miden.sort(key=lambda f: (costo(f, por_tarea), -f["notas"][nota]))
     por_uso = [f for f in aptas if perfil["id"] in f.get("por_uso", ()) and f not in miden]
-    return miden[:OPCIONES_POR_PERFIL - len(por_uso)] + por_uso
+    sin_api = [f for f in miden if f["cobro"] != "api"]
+    return sin_api[:OPCIONES_POR_PERFIL - len(por_uso)] + por_uso, [f for f in miden if f["cobro"] == "api"]
 
 
 # --- Tablas -----------------------------------------------------------------
@@ -161,11 +162,12 @@ def tablas(acceso: dict, perfiles: dict, todas: list[dict], fecha: str) -> str:
     raya = "—"
     eleccion = []
     for perfil in perfiles["perfiles"]:
-        opciones = [corto(f) for f in elegir(perfil, todas)]
+        opciones, por_api = ([corto(f) for f in grupo] for grupo in elegir(perfil, todas))
         if not opciones:
             raise SystemExit(f"perfil {perfil['id']}: ningún modelo alcanza {perfil['minimo']}; revisa config/perfiles.json")
         eleccion.append([f"**{perfil['nombre']}**: {perfil['para']}", opciones[0],
-                         ", ".join(opciones[1:]) or raya, f"`{perfil['esfuerzo']}`"])
+                         ", ".join(opciones[1:]) or raya, por_api[0] if por_api else raya,
+                         f"`{perfil['esfuerzo']}`"])
 
     con_aa = any(f["por_tarea"] is not None for f in todas)
     catalogo = []
@@ -173,7 +175,7 @@ def tablas(acceso: dict, perfiles: dict, todas: list[dict], fecha: str) -> str:
     for f in orden:
         arnes = acceso["arneses"][f["arnes"]]
         fila = [corto(f), f"`{f['arnes']}`", f"{f['notas']['codigo'] or raya}", f"{f['notas']['general'] or raya}",
-                "gratis" if f["gratis"] else f"cuota ({f['precio']:g})"]
+                "gratis" if f["cobro"] == "gratis" else f"{f['cobro']} ({f['precio']:g})"]
         if con_aa:
             fila += [f"{f['por_tarea']:.2f}" if f["por_tarea"] is not None else raya,
                      f"{f['velocidad']:.0f}" if f["velocidad"] is not None else raya]
@@ -187,7 +189,7 @@ def tablas(acceso: dict, perfiles: dict, todas: list[dict], fecha: str) -> str:
         f"Datos del {fecha}. Notas: [Artificial Analysis](https://artificialanalysis.ai), por OpenRouter; "
         "la selección es propia y Artificial Analysis no la respalda.",
         "### Elección por tarea",
-        tabla(["Perfil", "Primera opción", "Alternativas, en orden", "Esfuerzo"], eleccion),
+        tabla(["Perfil", "Primera opción", "Alternativas, en orden", "Solo con permiso (API)", "Esfuerzo"], eleccion),
         "### Modelos disponibles",
         tabla(titulos, catalogo),
     ])
