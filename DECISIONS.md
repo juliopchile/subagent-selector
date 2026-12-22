@@ -1,5 +1,7 @@
 # Decisiones vigentes
 
+**Dos skills en un repo, sin fusionarlas.** `orchestrating-agents` depende del selector para elegir y para escalar, así que se versionan juntas. Siguen separadas porque elegir un modelo para un encargo suelto no necesita la metodología, y porque las tablas cambian seguido y la metodología casi nunca. Los proyectos las enlazan, sin copias que se desalineen; a cambio, dependen de tener este repo clonado.
+
 **Skill estática, herramientas en el repo.** El orquestador lee un archivo ya calculado; la red, la llave y el cálculo quedan aquí. Así elegir no cuesta llamadas y dos agentes con la misma tarea eligen lo mismo. A cambio, las tablas envejecen: llevan su fecha y la skill avisa a los 45 días.
 
 **Un mínimo y después lo más barato, sin pesos.** Una suma ponderada de calidad, precio y velocidad esconde el motivo y deja que un modelo barato compense no ser capaz. Un mínimo por perfil se entiende, se discute y se corrige con un número. Los mínimos son criterio propio, puestos donde hoy se separan los modelos disponibles.

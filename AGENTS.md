@@ -4,8 +4,10 @@ Lee `README.md` y `DECISIONS.md`; `docs/fuentes.md`, solo si vas a tocar la desc
 
 ## Reglas
 
-- Las tablas de `SKILL.md`, entre las marcas `tablas:inicio` y `tablas:fin`, se generan: cambia `config/` y corre `make tablas`. El resto del archivo se edita a mano.
-- La skill se queda en un solo archivo, sin scripts ni llaves, y no manda a lanzar nada: solo ayuda a elegir.
+- Las tablas de `skills/subagent-selector/SKILL.md`, entre las marcas `tablas:inicio` y `tablas:fin`, se generan: cambia `config/` y corre `make tablas`. El resto del archivo se edita a mano.
+- `subagent-selector` se queda en un solo archivo, sin scripts ni llaves, y no manda a lanzar nada: solo ayuda a elegir.
+- `orchestrating-agents` se edita a mano, no repite tablas ni nombra modelos, y no lleva reglas de un proyecto: esas van en el `AGENTS.md` de cada uno. Está en inglés, con los prompts también en español.
+- Un cambio en `skills/` llega al instante a los proyectos que las enlazan: si cambias el nombre de una carpeta o un paso que la otra skill cita, ajusta las dos.
 - Un dato que falta se deja vacío; nunca se inventa una nota ni se copia la de otra versión del modelo.
 - `tools/` usa solo la biblioteca estándar de Python.
 - No abras `.env` ni imprimas la llave. `data/` no va a git.
