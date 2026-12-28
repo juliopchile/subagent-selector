@@ -33,7 +33,7 @@ Al terminar, di en una línea qué modelo usaste, para qué perfil y si acertó:
 ## Tablas
 
 <!-- tablas:inicio -->
-Datos del 2026-12-22. Notas: [Artificial Analysis](https://artificialanalysis.ai), por OpenRouter; la selección es propia y Artificial Analysis no la respalda.
+Datos del 2026-12-28. Notas: [Artificial Analysis](https://artificialanalysis.ai), por OpenRouter; la selección es propia y Artificial Analysis no la respalda.
 
 ### Elección por tarea
 
@@ -45,7 +45,7 @@ Datos del 2026-12-22. Notas: [Artificial Analysis](https://artificialanalysis.ai
 | **Implementación difícil**: depurar sin causa conocida, cambios que cruzan módulos, trabajo autónomo largo | `claude-sonnet-5-6` | `claude-opus-5-6` | `openai/gpt-6.3-astra` | `high` |
 | **Diseño**: arquitectura, planes, decisiones abiertas | `claude-opus-5-6` | `claude-sonnet-5-6`, `gemini-helium` | `openai/gpt-6.3-astra` | `high` |
 | **Revisión**: revisar un diff o un plan ajeno, auditoría | `gemini-4-hydrogen` | `gemini-helium`, `claude-sonnet-5-6`, `claude-opus-5-6` | `openai/gpt-6.2-sol` | `high` |
-| **Visual**: revisar capturas, diseño web, documentos con imágenes | `opencode/deepseek-v4.1-flash-free` | `opencode/muse-ember-1.1-free`, `gemini-helium`, `gemini-4-hydrogen`, `opencode/nemotron-3.5-super-vl-free` ⚠ | `openai/gpt-6.1-terra` | `medium` |
+| **Visual**: revisar capturas, diseño web, documentos con imágenes | `opencode/deepseek-v4.1-flash-free` | `opencode/muse-ember-1.1-free`, `gemini-helium`, `gemini-4-hydrogen`, `claude-sonnet-5-6` | `openai/gpt-6.1-terra` | `medium` |
 
 ### Modelos disponibles
 
@@ -54,18 +54,18 @@ Datos del 2026-12-22. Notas: [Artificial Analysis](https://artificialanalysis.ai
 | `claude-opus-5-6` | `claudeAgent` | 60 | 65 | cuota (20) | 1000K | sí | `effort`: low, medium, high, xhigh, max | según tu cuenta |  |
 | `claude-sonnet-5-6` | `claudeAgent` | 57 | 59 | cuota (10) | 1000K | sí | `effort`: low, medium, high, xhigh, max | según tu cuenta |  |
 | `openai/gpt-6.3-astra` | `opencode` | 55 | 61 | api (40) | 1050K | sí | `variant`: low, medium, high, xhigh, max | según tu cuenta |  |
-| `gemini-4-hydrogen` | `antigravity` | 52 | 50 | cuota (7.5) | 1048K | sí | `thought_level`: low, medium, high, xhigh | según tu cuenta | segunda cuenta en `antigravity_2` |
+| `gemini-4-hydrogen` | `antigravity` | 52 | 51 | cuota (7.5) | 1048K | sí | `thought_level`: low, medium, high, xhigh | según tu cuenta | segunda cuenta en `antigravity_2` |
 | `gemini-helium` | `antigravity` | 50 | 55 | cuota (7.5) | 1048K | sí | `thought_level`: low, medium, high, xhigh | según tu cuenta | segunda cuenta en `antigravity_2` |
 | `openai/gpt-6.2-sol` | `opencode` | 50 | 54 | api (10) | 1050K | sí | `variant`: low, medium, high, xhigh, max | según tu cuenta |  |
 | `openai/gpt-6.1-terra` | `opencode` | 49 | 47 | api (5) | 1050K | sí | `variant`: low, medium, high, xhigh, max | según tu cuenta |  |
-| `opencode/deepseek-v4.1-flash-free` | `opencode` | 49 | 38 | gratis | 200K | sí | `variant`: low, high, max | no entrena | el mejor gratuito en el uso propio |
+| `opencode/deepseek-v4.1-flash-free` | `opencode` | 49 | 40 | gratis | 200K | sí | `variant`: low, high, max | no entrena | el mejor gratuito en el uso propio |
 | `opencode/muse-ember-1.1-free` | `opencode` | 46 | 37 | gratis | 1048K | sí | `variant`: low, medium, high, xhigh, max | no entrena, retiene 30 días |  |
 | `openrouter/z-ai/glm-5.3:free` ⚠ | `opencode` | 40 | — | gratis | 1048K | no | `variant`: low, high, max | según el proveedor | límite diario de OpenRouter |
 | `claude-haiku-5-5` | `claudeAgent` | 30 | 34 | cuota (0.5) | 1000K | sí | `effort`: low, medium, high, xhigh, max | según tu cuenta |  |
 | `gpt-6-luna` | `codex` | 26 | 24 | cuota (0.5) | 1050K | sí | `reasoningEffort`: low, medium, high, xhigh, max | según tu cuenta |  |
 | `openai/gpt-6-luna` | `opencode` | 26 | 24 | api (0.5) | 1050K | sí | `variant`: low, medium, high, xhigh, max | según tu cuenta | en `codex` va por cuota: prefiere ese |
 | `opencode/hy4-flash-free` | `opencode` | — | 22 | gratis | 1048K | sí | `variant`: high | no entrena |  |
-| `opencode/nemotron-3.5-super-vl-free` ⚠ | `opencode` | — | 13 | gratis | 1048K | sí | `variant`: low, medium, high, xhigh | puede entrenar | sirvió para revisar capturas |
+| `opencode/nemotron-3.5-super-vl-free` ⚠ | `opencode` | — | 13 | gratis | 1048K | no | `variant`: low, medium, high, xhigh | puede entrenar | sirvió para revisar capturas |
 | `opencode/mimo-v2.6-flash-free` | `opencode` | — | — | gratis | 200K | sí | — | no entrena | sirvió para refactorizar |
 | `opencode/flint-v1.1-free` ⚠ | `opencode` | — | — | gratis | 262K | no | — | puede entrenar |  |
 <!-- tablas:fin -->
